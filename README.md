@@ -40,6 +40,7 @@ The default lint config enables:
 
 - type-aware TypeScript checks for unsafe values, floating promises, assertions, exhaustiveness, and strict boolean expressions
 - complexity, nesting, parameter, magic-number, import-cycle, barrel-file, promise, and semantic JavaScript limits
+- `hygiene/no-nested-ternary` rejects a ternary used directly as another ternary's condition or either result branch
 - React Doctor's recommended rules plus the official React Hooks compiler rules
 - additional modern React restrictions such as no `cloneElement`, class `setState`, `React.Children`, or `dangerouslySetInnerHTML`
 - strict Vitest rules for test files

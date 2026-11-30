@@ -72,7 +72,12 @@ const baselineDiagnostics = (fixture) => {
   return report.diagnostics;
 };
 
-for (const fixture of ["validAssertion.ts", "validParameters.ts", "validSpread.ts"]) {
+for (const fixture of [
+  "validAssertion.ts",
+  "validParameters.ts",
+  "validSpread.ts",
+  "validTernaries.ts",
+]) {
   test(`${fixture}: accepted contracts pass the complete baseline`, () => {
     assert.deepEqual(baselineDiagnostics(fixture), []);
   });
@@ -88,12 +93,14 @@ const INVALID_JUSTIFICATIONS = 5;
 const INLINE_PARAMETER_SHAPES = 7;
 const REPEATED_SPREADS = 2;
 const DESTRUCTURED_COMPONENTS = 9;
+const NESTED_TERNARY_POSITIONS = 3;
 const BASELINE_CASES = [
   ["invalidProps.tsx", PROPS_RULE, DESTRUCTURED_COMPONENTS],
   ["validProps.tsx", PROPS_RULE, 0],
   ["invalidAssertion.ts", ASSERTION_RULE, INVALID_JUSTIFICATIONS],
   ["invalidParameters.ts", PARAMETER_RULE, INLINE_PARAMETER_SHAPES],
   ["accumulatingSpread.ts", SPREAD_RULE, REPEATED_SPREADS],
+  ["nestedTernaries.js", "hygiene(no-nested-ternary)", NESTED_TERNARY_POSITIONS],
 ];
 
 for (const [fixture, rule, violations] of BASELINE_CASES) {

@@ -345,6 +345,7 @@ const baseConfig = {
     "getter-return": "error",
     "guard-for-in": "error",
     "hygiene/no-destructured-props": "error",
+    "hygiene/no-nested-ternary": "error",
     "hygiene/require-type-assertion-justification": "error",
     "import/export": "error",
     "import/no-absolute-path": "error",
