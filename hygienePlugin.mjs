@@ -22,6 +22,22 @@ const STATEMENT_BOUNDARIES = new Set(["BlockStatement", "Program", "StaticBlock"
 
 const isTypeAssertion = (node) => node.type === "TSAsExpression" || node.type === "TSTypeAssertion";
 
+// Oxlint's built-in no-nested-ternary only checks the two result branches.
+const noNestedTernary = {
+  create(context) {
+    return {
+      "ConditionalExpression > ConditionalExpression"(node) {
+        context.report({ messageId: "nestedTernary", node });
+      },
+    };
+  },
+  meta: {
+    messages: { nestedTernary: "Use an if statement or extract the nested conditional." },
+    schema: [],
+    type: "suggestion",
+  },
+};
+
 const isConstAssertion = (node) =>
   node.type === "TSAsExpression" &&
   node.typeAnnotation.type === "TSTypeReference" &&
@@ -198,6 +214,7 @@ export default {
     "no-destructured-props": noDestructuredProps,
     "no-direct-effects": noDirectEffects,
     "no-inline-object-parameter-type": noInlineObjectParameterType,
+    "no-nested-ternary": noNestedTernary,
     "require-type-assertion-justification": requireTypeAssertionJustification,
   },
 };
